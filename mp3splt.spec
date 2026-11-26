@@ -1,17 +1,17 @@
 Summary:	Tool for spliting MP3, Ogg files to tracks
 Summary(pl.UTF-8):	Program do podziału plików MP3, Ogg na ścieżki
 Name:		mp3splt
-Version:	2.6.1
-Release:	2
+Version:	2.6.2
+Release:	1
 License:	GPL
 Group:		Applications/Multimedia
 Source0:	http://downloads.sourceforge.net/mp3splt/%{name}-%{version}.tar.gz
-# Source0-md5:	2a1fb548e1120a6b6dfc1dc053a774a0
+# Source0-md5:	6f25341bdadb54d51c3c5d0644e6307a
 URL:		http://mp3splt.sourceforge.net/
 BuildRequires:	autoconf >= 2.56
 BuildRequires:	automake
 BuildRequires:	gettext-tools >= 0.18.3
-BuildRequires:	libmp3splt-devel >= 0.9.0
+BuildRequires:	libmp3splt-devel >= 0.9.2
 BuildRequires:	libtool
 BuildRequires:	sed >= 4.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
