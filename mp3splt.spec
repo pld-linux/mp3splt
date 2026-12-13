@@ -3,7 +3,7 @@ Summary(pl.UTF-8):	Program do podziału plików MP3, Ogg na ścieżki
 Name:		mp3splt
 Version:	2.6.2
 Release:	1
-License:	GPL
+License:	GPL v2+
 Group:		Applications/Multimedia
 Source0:	http://downloads.sourceforge.net/mp3splt/%{name}-%{version}.tar.gz
 # Source0-md5:	6f25341bdadb54d51c3c5d0644e6307a
@@ -12,8 +12,9 @@ BuildRequires:	autoconf >= 2.56
 BuildRequires:	automake
 BuildRequires:	gettext-tools >= 0.18.3
 BuildRequires:	libmp3splt-devel >= 0.9.2
-BuildRequires:	libtool
+BuildRequires:	pkgconfig
 BuildRequires:	sed >= 4.0
+Requires:	libmp3splt%{?_isa} >= 0.9.2
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -42,14 +43,15 @@ Program obsługuje MP3 z VBR.
 
 %prep
 %setup -q
+
 sed -i -e 's/fr_FR/fr/;s/de_DE/de/' po/LINGUAS
-mv po/fr_FR.po po/fr.po
-mv po/de_DE.po po/de.po
+%{__mv} po/fr_FR.po po/fr.po
+%{__mv} po/de_DE.po po/de.po
 %{__rm} po/stamp-po
 
 %build
 %{__gettextize}
-%{__aclocal} -Im4
+%{__aclocal} -I m4
 %{__autoconf}
 %{__autoheader}
 %{__automake}
